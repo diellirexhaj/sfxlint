@@ -75,7 +75,9 @@ config file shown [below](#configuration).
 
 ## Install
 
-With a [Rust toolchain](https://rustup.rs) (1.88 or newer):
+Download a program for Linux, Windows or macOS from the
+[latest release](https://github.com/diellirexhaj/sfxlint/releases/latest), or build it with a
+[Rust toolchain](https://rustup.rs) (1.88 or newer):
 
 ```
 cargo install --git https://github.com/diellirexhaj/sfxlint
@@ -269,8 +271,9 @@ with other programs at the time, so the elapsed time (12 to 25 s) says little ab
 - `loop-click` compares levels. A loop with a wrong rhythm or a jump in pitch is not noticed.
 - Clipping that was turned down afterwards is not at full scale any more, and is not found.
 - `duplicate` needs identical samples. A second export with dither or another codec is a new file.
-- The rules were tested on synthesised sounds, not yet on the sounds of a finished game. Please
-  report false alarms.
+- The rules were tested on synthesised sounds and on the 80 sounds that come with Windows 11 (no
+  false clicks or clipping there), not yet on the sounds of a finished game. Please report false
+  alarms.
 
 ## Related tools
 

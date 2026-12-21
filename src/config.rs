@@ -467,4 +467,19 @@ files = ["**"]
             assert!(Config::parse(text).is_err(), "{text}");
         }
     }
+
+    /// The examples in the README have to work.
+    #[test]
+    fn readme_examples_are_valid() {
+        let readme = include_str!("../README.md");
+        let blocks: Vec<&str> = readme
+            .split("```toml\n")
+            .skip(1)
+            .filter_map(|b| b.split("```").next())
+            .collect();
+        assert!(!blocks.is_empty());
+        for block in blocks {
+            Config::parse(block).unwrap_or_else(|e| panic!("{e}\n{block}"));
+        }
+    }
 }

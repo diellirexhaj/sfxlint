@@ -301,7 +301,11 @@ fn check(
     if !limits.channels.contains(&f.channels) {
         add(
             Rule::Channels,
-            format!("{}, allowed: {}", f.channels, list(&limits.channels)),
+            format!(
+                "{}, allowed: {}",
+                plural(f.channels.into(), "channel"),
+                list(&limits.channels)
+            ),
         );
     }
 

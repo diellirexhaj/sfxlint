@@ -238,8 +238,13 @@ fn repository_path(path: &str) -> String {
     let Some(root) = std::env::var_os("GITHUB_WORKSPACE") else {
         return path.to_string();
     };
-    let absolute = |p: &Path| std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
-    match absolute(Path::new(path)).strip_prefix(absolute(Path::new(&root))) {
+    // Links are resolved: the current folder is reported without them, the variable may contain them.
+    let real = |p: &Path| {
+        std::fs::canonicalize(p)
+            .or_else(|_| std::path::absolute(p))
+            .unwrap_or_else(|_| p.to_path_buf())
+    };
+    match real(Path::new(path)).strip_prefix(real(Path::new(&root))) {
         Ok(relative) => relative.to_string_lossy().replace('\\', "/"),
         Err(_) => path.to_string(),
     }

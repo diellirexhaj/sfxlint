@@ -305,6 +305,18 @@ fn duplicates_are_found_by_content() {
 }
 
 #[test]
+fn overlapping_absolute_and_relative_paths() {
+    let f = Folder::new();
+    f.wav("a.wav", 1, &good());
+    f.wav("b.wav", 1, &sine(200.0, 0.3, 1.0));
+    let (code, json) = f.check(&[f.path().to_str().unwrap()]);
+    assert_eq!(code, 0, "{json}");
+    assert_eq!(json["files"].as_array().unwrap().len(), 2);
+    assert_eq!(json["summary"]["memory_bytes"], RATE * 4);
+    assert_eq!(json["findings"].as_array().unwrap().len(), 0);
+}
+
+#[test]
 fn loudness_by_profile() {
     let f = Folder::new();
     f.wav("music/a.wav", 1, &sine(997.0, 0.5, 1.0));

@@ -5,7 +5,7 @@ use crate::config::{Config, Limits, Measure, Profile, Rule, Severity};
 use crate::source::ReadError;
 use rayon::prelude::*;
 use serde::Serialize;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
@@ -243,7 +243,8 @@ fn collect(paths: &[PathBuf], config: &Config, base: &Path, report: &mut Report)
     }
     // `sfxlint check a a/b.wav` names a file twice.
     inputs.sort_by(|a, b| a.shown.cmp(&b.shown));
-    inputs.dedup_by(|a, b| a.matched == b.matched);
+    let mut seen = HashSet::new();
+    inputs.retain(|input| seen.insert(input.matched.clone()));
     inputs
 }
 
